@@ -1,0 +1,34 @@
+---
+import { wedding } from '../config/wedding';
+import Marquee from './Marquee.astro';
+---
+<section class="cover" id="top" aria-labelledby="cover-title">
+  <div class="cover__landscape" aria-hidden="true"></div>
+  <div class="cover__veil" aria-hidden="true"></div>
+  <div class="cover__topline"><span>САНКТ-ПЕТЕРБУРГ</span><span>ЗИМНЯЯ ИСТОРИЯ · 2027</span></div>
+  <div class="cover__content">
+    <p class="cover__eyebrow">В главных ролях</p>
+    <h1 id="cover-title">Александр <span>&</span><br />Алиса</h1>
+    <div class="cover__polaroid" role="img" aria-label="Здесь будет фотография Александра и Алисы">
+      <div class="cover__photo"></div>
+      <span>Александр & Алиса</span>
+    </div>
+    <p class="cover__date">{wedding.dateLabel}<i></i>{wedding.city}</p>
+    <div class="countdown" data-countdown={wedding.eventStart} aria-label="Обратный отсчёт до свадьбы">
+      <div><strong data-days>—</strong><span>дней</span></div>
+      <b>:</b>
+      <div><strong data-hours>—</strong><span>часов</span></div>
+      <b>:</b>
+      <div><strong data-minutes>—</strong><span>минут</span></div>
+      <b>:</b>
+      <div><strong data-seconds>—</strong><span>секунд</span></div>
+    </div>
+    <button class="vinyl" type="button" aria-label="Включить музыку" aria-pressed="false" data-vinyl>
+      <span class="vinyl__disc"><i></i></span>
+      <span class="vinyl__label">MUSIC<br />ON / OFF</span>
+    </button>
+    <audio data-wedding-audio preload="none" loop src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}audio/let-it-snow.mp3`}></audio>
+  </div>
+  <div class="cover__bottomline"><span>13 / 02 / 2027</span><span>СОХРАНИТЕ ЭТУ ДАТУ</span></div>
+  <Marquee tone="dark" phrase="I LOVE YOU" />
+</section>

@@ -1,0 +1,259 @@
+---
+import '../styles/global.css';
+import '../styles/typography.css';
+import '../styles/components.css';
+import '../styles/animations.css';
+import '../styles/responsive.css';
+import { wedding } from '../config/wedding';
+const BASE = import.meta.env.BASE_URL;
+// Astro BASE_URL в конфигурации может не иметь завершающего слэша.
+// Нормализуем его, чтобы адреса не склеивались как /aaweddingimages.
+const asset = (path: string) => `${BASE.replace(/\/?$/, '/')}${path.replace(/^\//, '')}`;
+const drinks = [
+  { title: 'Игристое', items: ['Белое полусладкое', 'Белое полусухое'] },
+  { title: 'Тихое вино', items: ['Белое полусладкое', 'Белое полусухое', 'Красное полусладкое'] },
+  { title: 'Крепкие напитки', items: ['Виски', 'Водка'] },
+  { title: 'Другие', items: ['Пиво', 'Не пью алкоголь'] }
+];
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f0e9" /><title>{wedding.couple} — {wedding.dateLabel}</title>
+  <meta name="description" content="Свадебное приглашение Александра и Алисы. 13 февраля 2027 года, Санкт-Петербург." />
+  <link rel="icon" type="image/svg+xml" href={`${asset('favicon/favicon.svg')}`} /><link rel="apple-touch-icon" href={`${asset('favicon/apple-touch-icon.png')}`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <main>
+    <section class="cover" id="top">
+      <div class="cover__paper" style={`--cover-background: url("${asset('images/winter-background.webp')}")`}></div><div class="cover__grain"></div><img class="cover__thuja" src={`${asset('images/thuja-cover.webp')}`} alt="" aria-hidden="true" /><img class="cover__rings cover-rings--desktop" src={`${asset('images/rings.webp')}`} alt="" aria-hidden="true" />
+      <div class="cover__inner">
+        <div class="cover__copy reveal"><p class="eyebrow">ПРИГЛАШЕНИЕ НА СВАДЬБУ · 13.02.27 — 14.02.27</p><p class="cover__overline">В главных ролях</p><h1><span class="cover-name cover-name--alex">Александр</span><span class="cover-name cover-name--alice"><i>&amp;</i>Алиса</span></h1><p class="cover__date">13–14 февраля 2027 <i>·</i> Санкт-Петербург</p>
+          <div class="countdown" data-countdown={wedding.eventStart}><div><b data-days>00</b><small>дней</small></div><div><b data-hours>00</b><small>часов</small></div><div><b data-minutes>00</b><small>минут</small></div><div><b data-seconds>00</b><small>секунд</small></div></div>
+          <button class="vinyl" type="button" data-vinyl aria-label="Включить музыку" aria-pressed="false"><span class="vinyl__disc"><i></i></span><span class="vinyl__label">♫</span></button><span class="vinyl-caption">НАЖМИТЕ, ЧТОБЫ ВКЛЮЧИТЬ МУЗЫКУ</span>
+          <audio data-wedding-audio src={`${asset('audio/let-it-snow.mp3')}`} preload="none" loop></audio>
+        </div>
+        <figure class="cover__photo"><img src={`${asset('images/cover.webp')}`} alt="Александр и Алиса" /><figcaption>С любовью, Оржеховские</figcaption></figure>
+      </div>
+      <div class="cover__bottom"><span>ЗИМНЯЯ СКАЗКА</span><span>МОТАЙ НИЖЕ ↓</span><span>САНКТ-ПЕТЕРБУРГ</span></div>
+    </section>
+
+    <section class="cross-marquee" aria-label="Свадебные бегущие строки"><div class="cross-marquee__track cross-marquee__track--one"><span>СВАДЬБА · СВАДЬБА · СВАДЬБА · СВАДЬБА · </span><span>СВАДЬБА · СВАДЬБА · СВАДЬБА · СВАДЬБА · </span></div><div class="cross-marquee__track cross-marquee__track--two"><span>ЖДЁМ ВАС 13–14 ФЕВРАЛЯ 2027 · ЖДЁМ ВАС 13–14 ФЕВРАЛЯ 2027 · </span><span>ЖДЁМ ВАС 13–14 ФЕВРАЛЯ 2027 · ЖДЁМ ВАС 13–14 ФЕВРАЛЯ 2027 · </span></div></section>
+
+    <section class="intro section-light reveal"><img class="intro__rings intro-rings--mobile" src={`${asset('images/rings.webp')}`} alt="" aria-hidden="true" /><div class="photo-slot photo-slot--intro"><img src={`${asset('images/thuja-intro.webp')}`} alt="Фотография ветки туи" loading="lazy" /></div><div class="section-index">01 <span>— БУДЬТЕ С НАМИ</span></div><div class="intro__grid"><h2>Будьте<br />частью <em>истории</em></h2><div class="intro__text"><p>Мы женимся! И желаем разделить впечатления от этого дня с нашими родными и друзьями.</p><p>Приглашаем вас стать свидетелями знаменательного события и хорошенько повеселиться!</p><p>Будем рады видеть вас!</p><span class="signature">Александр & Алиса</span></div></div></section>
+
+    <section class="gallery section-light reveal"><div class="section-index">02 <span>— НАША LOVE STORY</span></div><div class="section-heading"><h2>Это <em>мы</em></h2><p>Несколько мгновений<br />из нашей истории</p></div><div class="gallery-grid">
+      {Array.from({length:5},(_,i)=><button class={`gallery-item gallery-item--${i+1} reveal`} type="button" data-gallery={`${asset(`images/gallery-0${i+1}.webp`)}`} aria-label={`Открыть фотографию ${i+1}`}><img src={`${asset(`images/gallery-0${i+1}.webp`)}`} alt={`Александр и Алиса — фотография ${i+1}`} loading="lazy" /></button>)}
+    </div></section>
+
+    <section class="bow-section bow-section--between" aria-label="Фотография атласного банта"><div class="photo-slot photo-slot--bow reveal"><img src={`${asset('images/bow.webp')}`} alt="Зелёный атласный бант" loading="lazy" /></div></section>
+
+    <section class="venue section-light reveal"><div class="section-index">03 <span>— МЕСТО</span></div><div class="venue__layout"><div class="venue__copy"><p class="eyebrow">ПОСЛЕ РЕГИСТРАЦИИ</p><h2>Зимняя сказка<br />в <em>Марьяж Холле</em></h2><p>После торжественной регистрации в Петергофе мы перемещаемся в банкетный зал коттеджа Марьяж Холл.</p><p>Надеемся, красота участка вдохновит вас на атмосферные фотографии!</p><div class="venue-address"><b>МАРЬЯЖ ХОЛЛ</b><a class="venue-address__map" href={wedding.venue.mapUrl} target="_blank" rel="noreferrer">{wedding.venue.address} ↗</a><a href={wedding.venue.parkingMapUrl} target="_blank" rel="noreferrer">МАРШРУТ К ПАРКОВКЕ ↗</a></div></div><div class="venue-slider reveal" data-venue-slider><div class="venue-slider__track"><img class="is-active" src={`${asset('images/venue-01.webp')}`} alt="Марьяж Холл" loading="lazy" /><img src={`${asset('images/venue-02.webp')}`} alt="Территория Марьяж Холла" loading="lazy" /><img src={`${asset('images/venue-03.webp')}`} alt="Банкетный зал" loading="lazy" /></div><div class="venue-slider__controls"><button type="button" data-venue-prev aria-label="Предыдущее фото">←</button><span data-venue-counter>01 / 03</span><button type="button" data-venue-next aria-label="Следующее фото">→</button></div></div></div></section>
+
+    <section class="timeline-section"><div class="section-index section-index--light">04 <span>— ПРОГРАММА</span></div><div class="timeline-head reveal"><h2>План на<br /><em>два дня</em></h2></div><div class="timeline">
+      {[{time:'14:20',title:'Встречаемся',desc:'Сбор в Отделе-дворце РАГС Петродворцового района. Торговая площадь, 5.'},{time:'14:40',title:'Волшебный момент',desc:'Торжественная регистрация брака.'},{time:'16:00',title:'Продолжение следует',desc:'Прибытие в Марьяж Холл. Фотографии, знакомство, общение и подготовка к банкету.'},{time:'17:00',title:'Начинаем праздник',desc:'Банкет, поздравления, музыка и веселье.'},{time:'21:00',title:'Финальный аккорд',desc:'Официальное завершение праздника.'},{time:'Ночь',title:'Секретное AFTERPARTY',desc:'Неофициальное продолжение вечеринки! Кровати с постельным бельем предусмотрены.'},{time:'14 февраля',title:'День всех влюблённых',desc:'Всё включено: еда, напитки, бассейн, баня, весёлые игры и лучшая компания.'},{time:'19:00',title:'Выезд из коттеджа',desc:'Вот теперь мы точно закончили :)'}].map((item,i)=><article class="timeline-item reveal"><div class="timeline-icon" aria-hidden="true">{i===0 ? <svg viewBox="0 0 40 32"><ellipse cx="15" cy="15" rx="10" ry="13" transform="rotate(-34 15 15)" fill="none" stroke="currentColor" stroke-width="2.8"/><ellipse cx="25" cy="17" rx="10" ry="13" transform="rotate(-34 25 17)" fill="none" stroke="currentColor" stroke-width="2.8"/></svg> : i===1 ? <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 28 4.7 17.2C-2 10.8 7.4 1.5 14 7l2 1.8L18 7c6.6-5.5 16 3.8 9.3 10.2L16 28Z"/></svg> : i===2 ? <svg viewBox="0 0 32 32"><path fill="currentColor" d="M2 15.2 16 3l14 12.2-2.1 2.4L26 16v13H6V16l-1.9 1.6L2 15.2ZM10 26h12V13.8l-6-5.2-6 5.2V26Zm4-8h4v8h-4v-8Z"/></svg> : i===3 ? <svg viewBox="0 0 32 32"><path fill="currentColor" d="M13 5v18.2a5 5 0 1 1-3-4.58V9l17-4v14.2a5 5 0 1 1-3-4.58V9l-11 2.6V5h0Z"/></svg> : <svg viewBox="0 0 32 32"><path fill="currentColor" d="m16 1 4.2 10.1L31 12l-8.2 7.3 2.4 11L16 24.5 6.8 30.3l2.4-11L1 12l10.8-.9L16 1Z"/></svg>}</div><time>{item.time}</time><div class="timeline-dot">0{i+1}</div><div class="timeline-card"><h3>{item.title}</h3><p>{item.desc}</p></div></article>)}
+    </div></section>
+
+    <section class="calendar-section section-light reveal"><div class="photo-slot photo-slot--calendar"><img src={`${asset('images/thuja-calendar.webp')}`} alt="Фотография ветки туи" loading="lazy" /></div><div class="section-index">05 <span>— ОТМЕЧАЙТЕ ДАТУ</span></div><div class="calendar-layout"><div><h2>До встречи<br /><em>в феврале</em></h2><p class="calendar-caption">Суббота — день нашей свадьбы. В воскресенье — закрепляем успех!</p><button class="outline-button" type="button" data-add-calendar>ДОБАВИТЬ В КАЛЕНДАРЬ ↗</button></div><div class="calendar reveal"><div class="calendar__top"><b>ФЕВРАЛЬ</b><strong>2027</strong></div><div class="calendar__grid calendar__week"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div><div class="calendar__grid">{Array.from({length:28},(_,i)=><span class={i===12 || i===13 ? 'is-wedding-day' : ''}>{i+1}</span>)}</div></div></div></section>
+    <section class="bow-section bow-section--between bow-section--calendar" aria-label="Зелёный атласный бант"><div class="photo-slot photo-slot--bow"><img src={`${asset('images/bow.webp')}`} alt="Зелёный атласный бант" loading="lazy" /></div></section>
+
+    <section class="dress-section reveal"><div class="section-index section-index--light">06 <span>— ДРЕСС-КОД</span></div><div class="dress-layout reveal"><div><h2>Будьте<br /><em>собой</em></h2></div><div class="dress-copy"><p>У нас нет цветовой палитры и обязательного стиля.</p><p>Самый нарядный костюм или любимая яркая блузка с пайетками — мы за!</p><p>Единственная просьба: оставьте повседневные джинсы, черные платья и домашние образы для другого случая. Всё-таки повод радостный и торжественный :)</p></div></div><div class="photo-slot photo-slot--tulle"><img src={`${asset('images/dress-tulle.webp')}`} alt="Белый фатин для оформления дресс-кода" loading="lazy" /></div></section>
+
+    <section class="facts-section section-light reveal"><div class="photo-slot photo-slot--facts"><img src={`${asset('images/thuja-facts.webp')}`} alt="Фотография ветки туи" loading="lazy" /></div><div class="section-index">07 <span>— НЕСКОЛЬКО ВАЖНЫХ ФАКТОВ</span></div><h2>Несколько<br /><em>важных фактов</em></h2><div class="facts-grid">
+      <article class="reveal"><span>0.1 / СЛАДКО</span><h3>«Горько!» разрешается</h3><p>И даже приветствуется.</p></article><article class="reveal"><span>0.2 / БЕЗ ДЕТЕЙ</span><h3>Вечеринка 18+</h3><p>В этот раз встречаемся взрослой компанией.</p></article><article class="reveal"><span>0.3 / ВЗЯТЬ С СОБОЙ</span><h3>Хорошее настроение</h3><p>+ сменную обувь на банкет, большие полотенца, купальники и шлёпки для SPA.</p></article><article class="reveal"><span>0.4 / ПОДАРКИ</span><h3>На ваше усмотрение</h3><p>Главное — ваше присутствие.</p></article><article class="reveal"><span>0.5 / ОРГАНИЗАЦИЯ</span><h3>Координатора и организатора нет</h3><p>Все вопросы можно адресовать нам, нашим дорогим мамам и лучшим друзьям.</p></article>
+    </div></section>
+
+    <section class="video-section reveal"><div class="section-index section-index--light">08 <span>— КОНТЕНТ</span></div><div class="video-heading"><h2>Наши<br /><em>видео</em></h2></div><div class="video-gallery">
+      <article class="video-card video-card--proposal reveal"><h3>Как это было</h3><video controls playsinline preload="metadata" src={`${asset('video/Proposal.mp4')}`} aria-label="Как это было"></video></article>
+      <article class="video-card video-card--invitation reveal"><h3>Видеоприглашение</h3><video controls playsinline preload="metadata" src={`${asset('video/invitation.mp4')}`} aria-label="Видеоприглашение"></video></article>
+    </div></section>
+
+    <section class="rsvp-section section-light reveal" id="rsvp"><div class="section-index">09 <span>— ВЫ С НАМИ?</span></div><div class="rsvp-layout"><div class="rsvp-intro reveal"><h2>Вы<br /><em>с нами?</em></h2><p>Подтвердите участие и расскажите немного о своих предпочтениях. Это поможет нам подготовиться к встрече.</p><div class="rsvp-deadline">БУДЕМ ЖДАТЬ ВАШ ОТВЕТ</div></div><form class="rsvp-form reveal" data-rsvp-form data-endpoint={wedding.rsvp.endpoint}>
+      <div class="form-row"><label>Имя *<input name="firstName" autocomplete="given-name" required /></label><label>Фамилия *<input name="lastName" autocomplete="family-name" required /></label></div>
+      <fieldset><legend>Получится ли прийти 13 февраля на основное торжество? *</legend><label class="choice"><input type="radio" name="attendance" value="Да, обязательно буду" required checked/><span>Да, обязательно буду</span></label><label class="choice"><input type="radio" name="attendance" value="К сожалению, не получится"/><span>К сожалению, не получится</span></label></fieldset>
+      <div class="conditional-fields" data-main-attending-fields>
+        <fieldset><legend>Останетесь ли вы на AFTERPARTY с ночёвкой? *</legend><label class="choice"><input type="radio" name="afterparty" value="Да, я не могу такое пропустить!" required/><span>Да, я не могу такое пропустить!</span></label><label class="choice"><input type="radio" name="afterparty" value="Очень жаль, что не смогу"/><span>Очень жаль, что не смогу</span></label></fieldset>
+        <div data-attending-fields>
+          <fieldset><legend>Вы будете на автомобиле?</legend><label class="choice"><input type="radio" name="car" value="Да, буду на автомобиле."/><span>Да, буду на автомобиле.</span></label><label class="choice"><input type="radio" name="car" value="Нет, без автомобиля." checked/><span>Нет, без автомобиля.</span></label><label class="car-names" data-car-names hidden>Укажите имена всех, кто будет с вами в автомобиле<textarea name="carNames" rows="2"></textarea></label></fieldset>
+          <fieldset><legend>Предпочтения по напиткам</legend><div class="drink-groups">{drinks.map(group=><div><b>{group.title}</b>{group.items.map(item=><label class="choice choice--small"><input type="checkbox" name="drinks" value={`${group.title}: ${item}`}/><span>{item}</span></label>)}</div>)}</div></fieldset>
+          <label>Дополнительные комментарии<textarea name="comments" rows="4" placeholder="Укажите, если у вас есть аллергии, особые пожелания, любимое пиво и другая информация, которую нам следует учесть"></textarea></label>
+        </div>
+      </div>
+      <p class="form-error" data-form-error role="alert"></p><button class="submit-button" type="submit">ОТПРАВИТЬ ОТВЕТ ↗</button><p class="form-success" data-form-success role="status" hidden>Спасибо! Ваш ответ сохранён.</p><p class="form-note">Если вы уже отправляли анкету с этого устройства, данные будут подставлены для изменения ответа.</p>
+    </form></div></section>
+
+    <section class="contact-section"><div class="section-index section-index--light">10 <span>— ДО ВСТРЕЧИ</span></div><div class="contact-content reveal"><h2>Есть вопрос?<br /><em>Свяжитесь с нами.</em></h2><div class="contact-actions"><a class="contact-button" href="https://t.me/tm_elisstyle" target="_blank" rel="noreferrer">НАПИСАТЬ АЛИСЕ ↗</a><a class="contact-button" href="https://t.me/alexandor09" target="_blank" rel="noreferrer">НАПИСАТЬ САШЕ ↗</a></div></div></section>
+
+    <section class="final-section"><div class="final-marquees" aria-hidden="true">
+  <div class="final-marquee-spacer"></div>
+  <div class="final-marquee final-marquee--reverse"><div class="final-marquee__track"><span>I LOVE YOU · I LOVE YOU · I LOVE YOU · </span><span>I LOVE YOU · I LOVE YOU · I LOVE YOU · </span></div></div>
+  <div class="final-marquee"><div class="final-marquee__track"><span>I LOVE YOU · I LOVE YOU · I LOVE YOU · </span><span>I LOVE YOU · I LOVE YOU · I LOVE YOU · </span></div></div>
+  <div class="final-marquee final-marquee--reverse"><div class="final-marquee__track"><span>I LOVE YOU · I LOVE YOU · I LOVE YOU · </span><span>I LOVE YOU · I LOVE YOU · I LOVE YOU · </span></div></div>
+</div><div class="final-photo"><img src={`${asset('images/final.webp')}`} alt="Александр и Алиса" loading="lazy" /></div><p class="eyebrow">13 ФЕВРАЛЯ 2027 · САНКТ-ПЕТЕРБУРГ</p><h2>До встречи!</h2><p class="final-monogram">A&amp;A</p><div class="final-countdown reveal" data-countdown={wedding.eventStart}><span data-days>00</span> ДНЕЙ <span data-hours>00</span> ЧАСОВ <span data-minutes>00</span> МИНУТ</div></section>
+  </main>
+  <div class="lightbox" data-lightbox aria-hidden="true"><button type="button" data-lightbox-close aria-label="Закрыть">×</button><img alt="Увеличенная фотография" /></div>
+  
+  <script>
+
+    const updateCountdowns = () => document.querySelectorAll('[data-countdown]').forEach((el) => {
+      const target = Date.parse(el.dataset.countdown || '');
+      const ms = Math.max(0, target - Date.now());
+      const values = { days: Math.floor(ms / 86400000), hours: Math.floor(ms % 86400000 / 3600000), minutes: Math.floor(ms % 3600000 / 60000), seconds: Math.floor(ms % 60000 / 1000) };
+      Object.entries(values).forEach(([key, value]) => { const node = el.querySelector(`[data-${key}]`); if (node) node.textContent = String(value).padStart(2, '0'); });
+    });
+    updateCountdowns(); window.setInterval(updateCountdowns, 1000);
+
+    const vinyl = document.querySelector('[data-vinyl]');
+    const audio = document.querySelector('[data-wedding-audio]');
+    const setMusicState = (playing) => {
+      vinyl?.classList.toggle('is-playing', playing);
+      vinyl?.setAttribute('aria-pressed', String(playing));
+      vinyl?.setAttribute('aria-label', playing ? 'Остановить музыку' : 'Включить музыку');
+      const caption = document.querySelector('.vinyl-caption');
+      if (caption) caption.textContent = playing ? 'Нажмите, чтобы остановить музыку' : 'Нажмите, чтобы включить музыку';
+    };
+    vinyl?.addEventListener('click', async () => {
+      if (!audio) return;
+      if (audio.paused) { try { await audio.play(); setMusicState(true); } catch { setMusicState(false); } }
+      else { audio.pause(); setMusicState(false); }
+    });
+    audio?.addEventListener('pause', () => setMusicState(false));
+    audio?.addEventListener('play', () => setMusicState(true));
+
+    const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+    }), { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
+    document.querySelectorAll('.reveal, .reveal-item').forEach((el) => revealObserver.observe(el));
+
+    const lightbox = document.querySelector('[data-lightbox]');
+    const lightboxImg = lightbox?.querySelector('img');
+    document.querySelectorAll('[data-gallery]').forEach((button) => button.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg) return;
+      const thumb = button.querySelector('img');
+      lightboxImg.src = thumb?.currentSrc || thumb?.src || button.dataset.gallery || '';
+      lightboxImg.alt = thumb?.alt || 'Увеличенная фотография';
+      lightbox.classList.add('is-open'); lightbox.setAttribute('aria-hidden', 'false');
+    }));
+    const closeLightbox = () => { lightbox?.classList.remove('is-open'); lightbox?.setAttribute('aria-hidden', 'true'); if (lightboxImg) lightboxImg.removeAttribute('src'); };
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLightbox(); });
+    document.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
+    lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
+
+    const venueSlider = document.querySelector('[data-venue-slider]');
+    if (venueSlider) {
+      const slides = [...venueSlider.querySelectorAll('.venue-slider__track img')];
+      let active = 0;
+      const renderSlide = () => {
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === active));
+        const counter = venueSlider.querySelector('[data-venue-counter]');
+        if (counter) counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      };
+      venueSlider.querySelector('[data-venue-prev]')?.addEventListener('click', () => { active = (active - 1 + slides.length) % slides.length; renderSlide(); });
+      venueSlider.querySelector('[data-venue-next]')?.addEventListener('click', () => { active = (active + 1) % slides.length; renderSlide(); });
+      let sliderTimer = window.setInterval(() => { active = (active + 1) % slides.length; renderSlide(); }, 5200);
+      venueSlider.addEventListener('mouseenter', () => window.clearInterval(sliderTimer));
+      venueSlider.addEventListener('mouseleave', () => { window.clearInterval(sliderTimer); sliderTimer = window.setInterval(() => { active = (active + 1) % slides.length; renderSlide(); }, 5200); });
+      renderSlide();
+    }
+
+    const videoModal = document.querySelector('[data-video-modal]');
+    const video = videoModal?.querySelector('video');
+    document.querySelector('[data-video-open]')?.addEventListener('click', () => { videoModal?.classList.add('is-open'); videoModal?.setAttribute('aria-hidden', 'false'); video?.play().catch(() => {}); });
+    const closeVideo = () => { video?.pause(); if (video) video.currentTime = 0; videoModal?.classList.remove('is-open'); videoModal?.setAttribute('aria-hidden', 'true'); };
+    document.querySelector('[data-video-close]')?.addEventListener('click', closeVideo);
+    videoModal?.addEventListener('click', (event) => { if (event.target === videoModal) closeVideo(); });
+
+    const attendanceRadios = [...document.querySelectorAll('input[name="attendance"]')];
+    const carRadios = [...document.querySelectorAll('input[name="car"]')];
+    const passengerLabel = document.querySelector('[data-car-names]');
+    const passengerInput = passengerLabel?.querySelector('textarea');
+    const syncConditionalFields = () => {
+      const attending = document.querySelector('input[name="attendance"]:checked')?.value?.startsWith('Да');
+      const mainFields = document.querySelector('[data-main-attending-fields]');
+      if (mainFields) { mainFields.hidden = !attending; mainFields.querySelectorAll('input, textarea, select').forEach((control) => { control.disabled = !attending; }); }
+      const car = document.querySelector('input[name="car"]:checked')?.value?.startsWith('Да');
+      if (passengerLabel) passengerLabel.hidden = !car;
+      if (passengerInput) passengerInput.required = Boolean(attending && car);
+    };
+    [...attendanceRadios, ...carRadios].forEach((radio) => radio.addEventListener('change', syncConditionalFields));
+    syncConditionalFields();
+
+    document.querySelector('[data-add-calendar]')?.addEventListener('click', () => {
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alexander and Alice//Wedding//RU','BEGIN:VEVENT','UID:alexander-alice-wedding-20270213@example.com','DTSTAMP:20261215T120000Z','DTSTART:20270213T112000Z','DTEND:20270214T160000Z','SUMMARY:Свадьба и AFTERPARTY Александра и Алисы','LOCATION:Санкт-Петербург','DESCRIPTION:Свадьба Александра и Алисы. Начало в 14:20 по московскому времени.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'wedding-alexander-alice.ics'; link.click(); URL.revokeObjectURL(url);
+    });
+
+    const form = document.querySelector('[data-rsvp-form]');
+    const error = document.querySelector('[data-form-error]');
+    const success = document.querySelector('[data-form-success]');
+    const submitButton = form?.querySelector('.submit-button');
+    const storageKey = 'aa-wedding-rsvp-v3';
+    const endpoint = form?.dataset.endpoint || '';
+    const saved = localStorage.getItem(storageKey);
+    const makeToken = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    let editToken = '';
+    if (form && saved) {
+      try {
+        const data = JSON.parse(saved); editToken = data.editToken || '';
+        ['firstName','lastName','carNames','comments'].forEach((key) => { if (form.elements[key]) form.elements[key].value = data[key] || ''; });
+        ['attendance','afterparty','car'].forEach((key) => { if (data[key]) { const radio = form.querySelector(`input[name="${key}"][value="${CSS.escape(data[key])}"]`); if (radio) radio.checked = true; } });
+        (data.drinks || []).forEach((value) => { const checkbox = [...form.querySelectorAll('input[name="drinks"]')].find((item) => item.value === value); if (checkbox) checkbox.checked = true; });
+        syncConditionalFields();
+        if (submitButton) submitButton.textContent = 'ИЗМЕНИТЬ ОТВЕТ ↗';
+      } catch { localStorage.removeItem(storageKey); }
+    }
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault(); if (error) error.textContent = ''; if (success) success.hidden = true;
+      syncConditionalFields();
+      if (!form.reportValidity()) return;
+      if (!endpoint) { if (error) error.textContent = 'Анкета пока не подключена к Google Таблицам. Проверьте адрес обработчика.'; return; }
+      const formData = new FormData(form);
+      editToken = editToken || makeToken();
+      const attendance = String(formData.get('attendance') || '');
+      const carValue = String(formData.get('car') || '');
+      const payload = {
+        action: 'save',
+        editToken,
+        firstName: formData.get('firstName') || '',
+        lastName: formData.get('lastName') || '',
+        attendance,
+        afterparty: formData.get('afterparty') || '',
+        car: carValue.startsWith('Да') ? 'да' : 'нет',
+        passengers: formData.get('carNames') || '',
+        drinks: formData.getAll('drinks'),
+        comment: formData.get('comments') || ''
+      };
+      const savedData = { firstName: formData.get('firstName'), lastName: formData.get('lastName'), attendance, afterparty: formData.get('afterparty'), car: carValue, carNames: payload.passengers, drinks: payload.drinks, comments: payload.comment, editToken };
+      try {
+        // Apps Script не отдаёт CORS-заголовки. no-cors позволяет безопасно отправить POST;
+        // случайный токен хранится на этом устройстве и используется для обновления той же строки.
+        await fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+        localStorage.setItem(storageKey, JSON.stringify(savedData));
+        if (success) { success.hidden = false; success.textContent = 'Спасибо! Ваш ответ отправлен.'; }
+        if (submitButton) submitButton.textContent = 'ИЗМЕНИТЬ ОТВЕТ ↗';
+      } catch {
+        if (error) error.textContent = 'Не удалось отправить ответ. Проверьте интернет-соединение и попробуйте ещё раз.';
+      }
+    });
+
+    document.querySelectorAll('img').forEach((img) => {
+      const markLoaded = () => img.closest('.photo-slot')?.classList.add('has-image');
+      img.addEventListener('load', markLoaded);
+      if (img.complete && img.naturalWidth > 0) markLoaded();
+      img.addEventListener('error', () => {
+        if (img.parentElement?.classList.contains('gallery-item')) img.parentElement.classList.add('is-placeholder');
+        if (img.parentElement?.classList.contains('cover__photo')) img.parentElement.classList.add('is-placeholder');
+      });
+    });
+    const snow = document.querySelector('.snow-layer');
+    if (snow && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let i = 0; i < 24; i++) { const flake = document.createElement('i'); flake.style.left = `${Math.random() * 100}%`; flake.style.animationDuration = `${9 + Math.random() * 13}s`; flake.style.animationDelay = `${-Math.random() * 20}s`; flake.style.opacity = String(.25 + Math.random() * .55); flake.style.setProperty('--drift', `${Math.random() * 70 - 35}px`); snow.append(flake); }
+    }
+
+  </script>
+</body></html>

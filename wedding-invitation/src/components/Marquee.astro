@@ -1,0 +1,15 @@
+---
+interface Props {
+  tone?: 'light' | 'dark';
+  reverse?: boolean;
+  phrase?: string;
+}
+const { tone = 'dark', reverse = false, phrase = 'I LOVE YOU' } = Astro.props;
+const items = Array.from({ length: 8 }, () => phrase);
+---
+<div class:list={['marquee', `marquee--${tone}`, { 'marquee--reverse': reverse }]} aria-label={phrase}>
+  <div class="marquee__track" aria-hidden="true">
+    {items.map((item) => <span>{item}</span>)}
+    {items.map((item) => <span>{item}</span>)}
+  </div>
+</div>
