@@ -220,3 +220,38 @@ main > section { width: 100%; max-width: none; }
     object-position: right bottom;
   }
 }
+
+
+/* Mobile: make the Gena section truly viewport-wide, not container-wide. */
+@media (max-width: 640px) {
+  .contact-section--gena {
+    position: relative;
+    left: 50%;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: -50vw !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .contact-section--gena .gena-scene {
+    position: relative;
+    left: auto;
+    width: 100vw !important;
+    max-width: none !important;
+    height: clamp(245px, 72vw, 330px);
+    margin: 8px 0 0;
+    overflow: hidden;
+  }
+  .contact-section--gena .gena-image--mobile {
+    display: block;
+    position: absolute;
+    width: min(100vw, 390px);
+    height: 96%;
+    right: 0 !important;
+    left: auto;
+    bottom: 0;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+}
