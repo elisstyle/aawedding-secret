@@ -202,3 +202,21 @@ main > section { width: 100%; max-width: none; }
     margin-right: 0;
   }
 }
+
+@media (max-width: 640px) {
+  .gena-scene {
+    width: 100%;
+    height: clamp(245px, 72vw, 330px);
+    margin: 8px 0 0;
+    overflow: hidden;
+  }
+  .gena-image--mobile {
+    display: block;
+    width: 100%;
+    height: 96%;
+    right: -12%;
+    bottom: 0;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+}
