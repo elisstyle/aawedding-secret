@@ -128,3 +128,77 @@
   .gena-note--name .gena-arrow { font-size: 30px; margin-left: 32px; }
   .gena-note--towel { left: 5%; right: auto; top: 69%; max-width: 52%; }
 }
+
+
+/* Final refinements: full-bleed mobile layout, Gena sizing, timeline date */
+html, body { width: 100%; max-width: 100%; margin-right: 0; }
+body { overflow-x: clip; }
+main { width: 100%; max-width: none; margin: 0; overflow-x: clip; }
+main > section { width: 100%; max-width: none; }
+
+.gena-scene {
+  width: min(100%, 1120px);
+  height: clamp(440px, 43vw, 570px);
+  margin: 18px auto -12px;
+  overflow: visible;
+}
+.gena-image--desktop {
+  width: min(92%, 1020px);
+  height: 100%;
+  max-height: 100%;
+  left: 4%;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.timeline-item--7 time .timeline-month { display: inline; }
+.timeline-love-icon { font-size: 12px; letter-spacing: .1em; }
+
+@media (max-width: 640px) {
+  /* Remove the narrow cream gutters caused by overflowing decorative elements. */
+  html, body, main { width: 100%; max-width: 100%; margin: 0; }
+  body { overflow-x: clip; }
+  main > section { width: 100%; max-width: 100%; }
+  .gena-scene {
+    width: 100%;
+    height: clamp(245px, 72vw, 330px);
+    margin: 8px 0 0;
+    overflow: hidden;
+  }
+  .gena-image--mobile {
+    width: 66%;
+    height: 72%;
+    right: -1%;
+    bottom: 0;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+  .gena-note--name { left: 8%; top: 20%; }
+  .gena-note--towel {
+    left: 7%;
+    right: auto;
+    top: 67%;
+    max-width: 42%;
+    font-size: clamp(14px, 3.8vw, 17px);
+  }
+  .timeline-item--7 time {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    font-size: clamp(15px, 4.2vw, 18px) !important;
+    line-height: 1.05;
+    overflow-wrap: normal;
+  }
+  .timeline-item--7 time .timeline-month {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  main > section {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+  }
+}
