@@ -50,3 +50,208 @@
   object-fit: contain;
   pointer-events: none;
 }
+.gena-image--desktop {
+  width: min(76%, 760px);
+  height: 100%;
+  object-position: center bottom;
+  left: 12%;
+  bottom: 0;
+  animation: gena-float 5.5s ease-in-out infinite;
+}
+.gena-image--mobile { display: none; }
+.gena-note {
+  position: absolute;
+  z-index: 2;
+  color: #dce5dc;
+  font: italic 500 clamp(17px, 1.8vw, 23px)/1.25 var(--script);
+  letter-spacing: .02em;
+  text-align: center;
+}
+.gena-note--name { left: 12%; top: 16%; transform: rotate(-9deg); }
+.gena-note--name .gena-arrow { display: block; font: 36px/1 var(--script); transform: rotate(25deg); margin: 9px 0 0 40px; }
+.gena-note--towel { right: 8%; top: 21%; transform: rotate(-3deg); }
+.gena-note--towel:after {
+  content: '';
+  display: block;
+  width: 70%;
+  height: 8px;
+  margin: 3px auto 0;
+  border-bottom: 2px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+}
+@keyframes gena-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+.timeline-item--7 time { white-space: nowrap; }
+@media (max-width: 640px) {
+  .vinyl--floating {
+    left: 9px;
+    bottom: 12px;
+    width: 30px;
+    height: 30px;
+    padding: 2px !important;
+  }
+  .vinyl--floating .vinyl__label { font-size: 10px; }
+  .timeline-item--7 time {
+    white-space: normal;
+    font-size: clamp(12px, 3.5vw, 15px) !important;
+    line-height: 1.02;
+    width: 56px;
+    text-align: center;
+    overflow-wrap: normal;
+  }
+  .timeline-item--7 time .timeline-time-break { display: block; height: 2px; }
+  .contact-section--gena { padding-bottom: 0; overflow: hidden; }
+  .contact-section--gena .contact-content { padding-bottom: 0; }
+  .contact-section--gena .contact-content h2 { font-size: clamp(2.6rem, 11vw, 4rem); }
+  .contact-section--gena .contact-actions { flex-direction: column; gap: 9px; }
+  .contact-section--gena .contact-button { width: 100%; }
+  .gena-scene {
+    width: calc(100% + 14vw);
+    height: clamp(340px, 104vw, 500px);
+    margin: 12px -7vw 0;
+  }
+  .gena-image--desktop { display: none; }
+  .gena-image--mobile {
+    display: block;
+    width: 100%;
+    height: 100%;
+    right: -3%;
+    bottom: 0;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+  .gena-note { font-size: clamp(16px, 4.4vw, 20px); }
+  .gena-note--name { left: 8%; top: 18%; }
+  .gena-note--name .gena-arrow { font-size: 30px; margin-left: 32px; }
+  .gena-note--towel { left: 5%; right: auto; top: 69%; max-width: 52%; }
+}
+
+
+/* Final refinements: full-bleed mobile layout, Gena sizing, timeline date */
+html, body { width: 100%; max-width: 100%; margin-right: 0; }
+body { overflow-x: clip; }
+main { width: 100%; max-width: none; margin: 0; overflow-x: clip; }
+main > section { width: 100%; max-width: none; }
+
+.gena-scene {
+  width: min(100%, 1120px);
+  height: clamp(440px, 43vw, 570px);
+  margin: 18px auto -12px;
+  overflow: visible;
+}
+.gena-image--desktop {
+  width: min(92%, 1020px);
+  height: 100%;
+  max-height: 100%;
+  left: 4%;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.timeline-item--7 time .timeline-month { display: inline; }
+.timeline-love-icon { font-size: 12px; letter-spacing: .1em; }
+
+@media (max-width: 640px) {
+  /* Remove the narrow cream gutters caused by overflowing decorative elements. */
+  html, body, main { width: 100%; max-width: 100%; margin: 0; }
+  body { overflow-x: clip; }
+  main > section { width: 100%; max-width: 100%; }
+  .gena-scene {
+    width: 100%;
+    height: clamp(245px, 72vw, 330px);
+    margin: 8px 0 0;
+    overflow: hidden;
+  }
+  .gena-image--mobile {
+    width: 66%;
+    height: 72%;
+    right: -1%;
+    bottom: 0;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+  .gena-note--name { left: 8%; top: 20%; }
+  .gena-note--towel {
+    left: 7%;
+    right: auto;
+    top: 67%;
+    max-width: 42%;
+    font-size: clamp(14px, 3.8vw, 17px);
+  }
+  .timeline-item--7 time {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    font-size: clamp(15px, 4.2vw, 18px) !important;
+    line-height: 1.05;
+    overflow-wrap: normal;
+  }
+  .timeline-item--7 time .timeline-month {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  main > section {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .gena-scene {
+    width: 100%;
+    height: clamp(245px, 72vw, 330px);
+    margin: 8px 0 0;
+    overflow: hidden;
+  }
+  .gena-image--mobile {
+    display: block;
+    width: 100%;
+    height: 96%;
+    right: -12%;
+    bottom: 0;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+}
+
+
+/* Mobile: make the Gena section truly viewport-wide, not container-wide. */
+@media (max-width: 640px) {
+  .contact-section--gena {
+    position: relative;
+    left: 50%;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: -50vw !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .contact-section--gena .gena-scene {
+    position: relative;
+    left: auto;
+    width: 100vw !important;
+    max-width: none !important;
+    height: clamp(245px, 72vw, 330px);
+    margin: 8px 0 0;
+    overflow: hidden;
+  }
+  .contact-section--gena .gena-image--mobile {
+    display: block;
+    position: absolute;
+    width: min(100vw, 390px);
+    height: 96%;
+    right: 0 !important;
+    left: auto;
+    bottom: 0;
+    object-fit: contain;
+    object-position: right bottom;
+  }
+}

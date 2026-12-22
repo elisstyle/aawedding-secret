@@ -902,3 +902,31 @@
   .vinyl--floating .vinyl__label { font-size: 9px; }
   .vinyl--floating .vinyl__disc i { width: 5px; height: 5px; }
 }
+
+
+/* Video section only: matching horizontal player frames */
+.video-section .video-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.video-section .video-card--invitation {
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+.video-section .video-card video,
+.video-section .video-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  box-sizing: border-box;
+}
+.video-section .video-card--invitation iframe {
+  border: 6px solid rgba(255, 255, 255, 0.18);
+  outline: 2px solid rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 640px) {
+  .video-section .video-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
