@@ -180,7 +180,18 @@
 .video-card h3{font:500 clamp(1.2rem,2vw,1.8rem) var(--display);margin:0 0 14px}
 .video-card video{display:block;width:100%;background:#101010;border:1px solid #fff9;outline:5px solid rgba(255,255,255,.13);outline-offset:3px;object-fit:contain}
 .video-card--proposal video{aspect-ratio:16/9}
-.video-card--invitation video{aspect-ratio:9/16;max-height:680px}
+.video-card--invitation {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.video-card--invitation iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: none;
+}
 
 /* Финальная типографика: строки разнесены по вертикали и не перекрывают буквы */
 .final-section{position:relative;isolation:isolate;padding:0 0 80px;background:#f3f0e9;overflow:hidden}
@@ -211,8 +222,18 @@
  .timeline-card{grid-column:4;grid-row:1;padding:13px 11px}
  .video-gallery{grid-template-columns:1fr;gap:34px}
  .video-card--proposal video{aspect-ratio:16/9}
- .video-card--invitation{width:min(72%,320px);margin:0 auto}
- .video-card--invitation video{aspect-ratio:9/16;max-height:520px}
+.video-card--invitation {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.video-card--invitation iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: none;
+}
  .final-marquees{gap:17px;padding-top:20px}
  .final-marquee{font-size:clamp(1.5rem,7vw,2.4rem)}
  .final-photo{margin-top:145px}
