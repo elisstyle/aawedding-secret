@@ -69,7 +69,16 @@ const drinks = [
 
     <section class="video-section reveal"><div class="section-index section-index--light">08 <span>— КОНТЕНТ</span></div><div class="video-heading"><h2>Наши<br /><em>видео</em></h2></div><div class="video-gallery">
       <article class="video-card video-card--proposal reveal"><h3>Как это было</h3><video controls playsinline preload="metadata" src={`${asset('video/Proposal.mp4')}`} aria-label="Как это было"></video></article>
-      <article class="video-card video-card--invitation reveal"><h3>Видеоприглашение</h3><video controls playsinline preload="metadata" src={`${asset('video/invitation.mp4')}`} aria-label="Видеоприглашение"></video></article>
+      <article class="video-card video-card--invitation reveal">
+  <h3>Видеоприглашение</h3>
+  <iframe
+    src="https://vkvideo.ru/video_ext.php?oid=-209212557&id=456239019&hash=d9257d55286fd7ae&hd=3"
+    title="Видеоприглашение"
+    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+    frameborder="0"
+    allowfullscreen
+  ></iframe>
+</article>
     </div></section>
 
     <section class="rsvp-section section-light reveal" id="rsvp"><div class="section-index">09 <span>— ВЫ С НАМИ?</span></div><div class="rsvp-layout"><div class="rsvp-intro reveal"><h2>Вы<br /><em>с нами?</em></h2><p>Подтвердите участие и расскажите немного о своих предпочтениях. Это поможет нам подготовиться к встрече.</p><div class="rsvp-deadline">БУДЕМ ЖДАТЬ ВАШ ОТВЕТ</div></div><form class="rsvp-form reveal" data-rsvp-form data-endpoint={wedding.rsvp.endpoint}>
