@@ -255,3 +255,42 @@ main > section { width: 100%; max-width: none; }
     object-position: right bottom;
   }
 }
+
+
+/* Video layout only: equal landscape players on desktop, stacked on mobile */
+@media (min-width: 641px) {
+  .video-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(20px, 3vw, 40px) !important;
+    align-items: start !important;
+  }
+
+  .video-gallery .video-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .video-gallery .video-card video,
+  .video-gallery .video-card iframe {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .video-gallery {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .video-gallery .video-card video,
+  .video-gallery .video-card iframe {
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+}
